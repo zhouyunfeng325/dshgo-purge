@@ -111,3 +111,17 @@ curl -sS -X PUT https://api.github.com/repos/OWNER/dsh-go-unrestricted/contents/
 ```
 
 3. **装个 git 再说**：`winget install --id Git.Git -e` 或下载 MinGit 便携包解压到 `D:\dsh\_git\mingit`，然后把 `cmd` 目录加进 PATH。本机实测从 GitHub Releases 下 MinGit（45 MB）速度只有 ~6 KB/s，两小时都下不完，所以当前选的是 API 路线。国内网络可以换 `https://mirrors.tuna.tsinghua.edu.cn/github-release/git-for-windows/git/` 或 npmmirror 的 git 镜像。
+
+## 安卓包产物（dist/）
+
+`dist/` 现在直接带安卓安装件，不必等 CI：
+
+```bash
+node tools/make-installer.mjs        # → dist/install.sh（源码即真源，确定性重建）
+node tools/verify-installer.mjs      # 逐字节自检
+bash dist/install.sh --dir /tmp/try --no-fallback   # 空目录试装，验证 heredoc 未被截断
+```
+
+再按 `dist/README.md` 生成 `dsh-go-unrestricted-<ver>-android.tgz` 与 `SHA256SUMS`、`BUILDINFO.json`。
+包内容口径：**以 install.sh 落盘的 105 个文件为准**，tgz 与它 diff 必须为空。
+

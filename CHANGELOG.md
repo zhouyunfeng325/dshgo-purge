@@ -1,4 +1,14 @@
 # 变更记录
+## 1.7.77 · 安卓包（2026-12-10 打包）
+首次把安卓安装产物随仓库分发，源码与产物同一提交、可复现。
+
+- `dist/install.sh`：2,409,298 字节，`sha256 13384afd…affad62`，`bash -n` 通过。
+- `dist/dsh-go-unrestricted-1.7.77-android.tgz`：700,986 字节，105 个文件，`sha256 49e7928e…66ce75`；mtime/属主归零，同一源码重复打包得同一哈希。
+- `dist/SHA256SUMS` + `dist/BUILDINFO.json`：平台 `android`，目标 `Android proot → /root/.dsh/dsh-go/plugins`。
+- 验证口径：`bash dist/install.sh --dir /tmp/try --no-fallback` 落盘的 105 个文件与 tgz 解包结果 `diff -rq` 为空。
+- `tools/make-installer.mjs` 在干净克隆里重建出的 `install.sh` 与仓库内文件逐字节一致（确定性构建）。
+- 打包器 `tools/build-android.py` 入库：`python3 tools/build-android.py` 重建安装器→反解 heredoc→确定性 tgz；`--check` 只比对不写盘。连跑两次 sha256 相同。
+
 ## 1.7.77（2026-12-06）
 吸收三份外来破甲的可用部分，补丁数不变（90 条 / 本机 72 条可打），自检基线仍 20/20 · 72/72。
 

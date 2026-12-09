@@ -1,0 +1,19 @@
+{
+ "name": "dsh-go-unrestricted",
+ "version": "1.7.77",
+ "platform": "android",
+ "target": "dsh-go App 终端（Android proot → /root/.dsh/dsh-go/plugins）",
+ "builtAt": "2026-12-04T16:00:00Z",
+ "reproducible": true,
+ "installer": {
+  "path": "dist/install.sh",
+  "sha256": "13384afdc3f0bfa2d8e4b581cce0dbb252805ebe7e5263147935ea29eaffad62",
+  "bytes": 2409298
+ },
+ "package": {
+  "path": "dist/dsh-go-unrestricted-1.7.77-android.tgz",
+  "sha256": "49e7928e5b3f7db8b0ecfe6b47a3e43ecb0f0a51373e5c67e46dcd3a0266ce75",
+  "bytes": 700986,
+  "files": 105
+ }
+}
